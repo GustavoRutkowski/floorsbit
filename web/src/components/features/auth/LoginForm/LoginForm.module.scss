@@ -1,0 +1,16 @@
+.container {
+    position: relative;
+    border: 1px solid $border-color;
+    @include form-box;
+}
+
+.mobile-container {
+    width: 100%;
+    @include flex-column(start, center, $gap: $pad-sm);
+}
+
+.error-msg {
+    color: $negative-color;
+    font-size: $font-xs;
+    margin-top: $pad-xxs;
+}

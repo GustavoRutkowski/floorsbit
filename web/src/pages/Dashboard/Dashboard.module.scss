@@ -1,0 +1,27 @@
+.container {
+    min-height: 100%;
+    padding: $pad-lg $pad-sm;
+    color: $text-color;
+    background-color: $backdrop-color;
+    @include flex-column(center, center, $pad-sm);
+
+    p {
+        width: min(100%, 48rem);
+        padding: $pad-lg;
+        border: 1px solid $border-color;
+        border-radius: $radius-lg;
+        background-color: $primary-color;
+        box-shadow: $shadow-sm;
+        font-size: $font-md;
+        text-align: center;
+    }
+
+    @media screen and (max-width: 460px) {
+        padding: $pad-md $pad-sm;
+
+        p {
+            padding: $pad-md $pad-sm;
+            font-size: $font-sm;
+        }
+    }
+}

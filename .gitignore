@@ -1,0 +1,9 @@
+.env
+node_modules
+package-lock.json
+*.sqlite
+**/*.db
+/api/dist
+/web/dist
+/api/src/lib/generated/prisma
+/api/uploads

@@ -1,0 +1,65 @@
+.container {
+    margin: auto;
+    border: none;
+    width: min(100%, 40rem);
+    max-width: 100%;
+    overflow: visible;
+    background: transparent;
+    @include flex-center;
+
+    &::backdrop {
+        background: $overlay-color;
+        backdrop-filter: blur(8px);
+    }
+
+    & > section {
+        position: relative;
+        border: 1px solid $border-color;
+        @include box;
+
+        &:has(.body) {
+            overflow: hidden;
+            @include box(0);
+        }
+    }
+}
+
+.close-button {
+    position: absolute;
+    top: $pad-xs;
+    right: $pad-xs;
+    aspect-ratio: 1;
+    background: transparent;
+    font-size: $font-sm;
+    color: $tertiary-color;
+    @include btn;
+    @include flex-center;
+
+    &:hover,
+    &:focus {
+        color: $secundary-color;
+    }
+}
+
+.header {
+    padding: $pad-sm;
+    width: 100%;
+    @include flex-row(space-between, center, $pad-md);
+
+    .close-button {
+        position: relative;
+        top: auto;
+        right: auto;
+    }
+}
+
+.title {
+    font-size: $font-sm;
+    color: $text-color;
+}
+
+.body {
+    width: 100%;
+    height: max-content;
+    overflow: hidden;
+}

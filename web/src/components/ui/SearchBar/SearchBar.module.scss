@@ -1,0 +1,45 @@
+.container {
+    @include flex-row(start, center, $pad-xs);
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: $pad-xs $pad-sm;
+    border: 1px solid $border-color;
+    background-color: $primary-color;
+
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+
+    transition: all 0.2s;
+
+    &:focus-within {
+        border-color: $secundary-color;
+        box-shadow: 0 0 0 3px rgba($secundary-color, 0.16);
+        outline: none;
+    }
+
+    .icon {
+        flex-shrink: 0;
+
+        color: $label-color;
+
+        font-size: $font-sm;
+    }
+
+    input {
+        flex: 1;
+
+        border: none;
+        outline: none;
+
+        background: transparent;
+
+        font-size: $font-sm;
+        color: $text-color;
+
+        &::placeholder {
+            color: $label-color;
+        }
+    }
+}

@@ -1,0 +1,28 @@
+.container {
+    position: fixed;
+    right: $pad-sm;
+    bottom: $pad-sm;
+    padding: $pad-sm;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    color: $text-color;
+    background-color: $primary-color;
+    box-shadow: $shadow-lg;
+    z-index: 1000;
+    min-width: 15rem;
+    max-width: 21rem;
+    font-size: $font-sm;
+    @include flex-row(start, center, $pad-xs);
+}
+
+.success {
+    border-left: 3px solid $success-color;
+}
+
+.error {
+    border-left: 3px solid $negative-color;
+}
+
+span {
+    line-height: 1.4;
+}

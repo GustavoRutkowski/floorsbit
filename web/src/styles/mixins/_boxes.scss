@@ -1,0 +1,62 @@
+@use '../setup/variables' as *;
+@use './contrast' as *;
+@use './flexbox' as *;
+@use './buttons' as *;
+
+@mixin box($pad: $pad-xs $pad-xxs, $radius: $radius-md, $shadow: $shadow-md) {
+    padding: $pad;
+    border-radius: $radius;
+    width: fit-content;
+    background-color: $primary-color;
+    box-shadow: $shadow;
+}
+
+@mixin form-box() {
+    @include box($pad-md $pad-lg);
+    @include flex-column;
+
+    h2 {
+        text-align: center;
+        color: $tertiary-color;
+
+        @media screen and (max-width: 460px) {
+            font-size: $font-lg;
+            margin: $pad-md 0;
+        }
+    }
+
+    form {
+        min-width: 330px;
+
+        p {
+            color: $label-color;
+            &.error-msg {
+                font-size: $font-xs;
+                color: $negative-color;
+            }
+        }
+
+        @media screen and (max-width: 460px) {
+            flex: 1;
+            margin-bottom: $pad-md;
+            @include flex-column(space-between);
+        }
+    }
+
+    button {
+        width: 100%;
+        font-weight: bold;
+        @include retangular-btn-shape;
+        @include bg-contrast($tertiary-color, 70%);
+        &:hover {
+            filter: brightness(0.8);
+        }
+    }
+
+    @media screen and (max-width: 460px) {
+        width: 100%;
+        padding: $pad-sm;
+        flex-grow: 1;
+        border-radius: 0;
+    }
+}

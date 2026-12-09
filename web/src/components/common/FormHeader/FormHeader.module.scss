@@ -1,0 +1,37 @@
+.container {
+    color: $text-color;
+    text-align: center;
+    @include flex-row(center, center);
+
+    h1 {
+        font-size: $font-lg;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    @media screen and (max-width: 460px) {
+        h1 {
+            font-size: $font-md;
+        }
+    }
+
+    img {
+        width: 6rem;
+        aspect-ratio: 1;
+
+        @media screen and (max-width: 460px) {
+            width: 2rem;
+        }
+    }
+
+    h1 {
+        font-weight: 500;
+    }
+
+    @media screen and (max-width: 460px) {
+        font-size: $font-xs;
+        img {
+            width: 2rem;
+        }
+    }
+}
