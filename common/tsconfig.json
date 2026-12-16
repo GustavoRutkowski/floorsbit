@@ -1,0 +1,15 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "strict": true,
+        "paths": {
+            "@common/*": ["common/*"]
+        },
+        "rootDir": ".",
+        "noEmit": true
+    },
+    "include": ["users/**/*.d.ts"]
+}

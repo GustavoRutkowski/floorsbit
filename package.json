@@ -1,0 +1,78 @@
+{
+    "name": "floorsbit",
+    "version": "1.0.0",
+    "description": "Set the questions, invite your friends, and begin the race to the top of the tower!",
+    "author": {
+        "name": "Gustavo Rutkowski Lara",
+        "email": "rutkowskigustavo@gmail.com",
+        "url": "https://github.com/GustavoRutkowski"
+    },
+    "type": "module",
+    "scripts": {
+        "build": "tsc -p api/tsconfig.json",
+        "api:dev": "npm run build && concurrently \"tsc -p api/tsconfig.json --watch\" \"nodemon ./api/dist/app.js\"",
+        "lint": "npx eslint .",
+        "lint:fix": "npx eslint . --fix",
+        "format": "npx prettier --write .",
+        "format:check": "npx prettier --check .",
+        "prepare": "husky",
+        "prisma:generate": "(cd api/src && npx prisma generate --config prisma/prisma.config.ts)",
+        "db:create": "(cd api/src && npx prisma db push --config prisma/prisma.config.ts)",
+        "db:init": "npm run prisma:generate && npm run db:create"
+    },
+    "lint-staged": {
+        "*.{ts,tsx}": [
+            "eslint --fix",
+            "prettier --write"
+        ]
+    },
+    "dependencies": {
+        "express": "^5.2.1",
+        "zod": "^4.4.3",
+        "jsonwebtoken": "^9.0.3",
+        "bcrypt": "^6.0.0",
+        "cors": "^2.8.6",
+        "dotenv": "^17.3.1",
+        "prisma": "^7.8.0",
+        "better-sqlite3": "^12.6.2",
+        "swagger-jsdoc": "^6.2.8",
+        "swagger-ui-express": "^5.0.1",
+        "@asteasolutions/zod-to-openapi": "^8.5.0",
+        "@prisma/adapter-better-sqlite3": "^7.8.0",
+        "@prisma/client": "^7.8.0",
+        "react": "^19.2.4",
+        "react-dom": "^19.2.4",
+        "react-router-dom": "^7.13.1",
+        "@fortawesome/fontawesome-svg-core": "^7.2.0",
+        "@fortawesome/free-regular-svg-icons": "^7.2.0",
+        "@fortawesome/free-solid-svg-icons": "^7.2.0",
+        "@fortawesome/react-fontawesome": "^3.3.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/bcrypt": "^6.0.0",
+        "@types/better-sqlite3": "^7.6.13",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/jsonwebtoken": "^9.0.10",
+        "@types/node": "^25.6.0",
+        "@types/react": "^19.2.14",
+        "@types/react-dom": "^19.2.3",
+        "@types/react-router-dom": "^5.3.3",
+        "@types/swagger-jsdoc": "^6.0.4",
+        "@types/swagger-ui-express": "^4.1.8",
+        "@vitejs/plugin-react": "^5.1.4",
+        "concurrently": "^9.2.1",
+        "eslint": "^10.2.0",
+        "eslint-config-prettier": "^10.1.8",
+        "husky": "^9.1.7",
+        "lint-staged": "^16.4.0",
+        "nodemon": "^3.1.14",
+        "prettier": "^3.8.1",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.58.0",
+        "vite": "^7.3.1",
+        "vite-tsconfig-paths": "^6.1.1"
+    }
+}
