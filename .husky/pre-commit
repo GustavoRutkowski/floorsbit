@@ -1,1 +1,1 @@
-npx prettier --check . && npx lint-staged && npx tsc -p api/tsconfig.json --noEmit
+npx prettier --check . && npx lint-staged && npx tsc -p api/tsconfig.json --noEmit && npm test
