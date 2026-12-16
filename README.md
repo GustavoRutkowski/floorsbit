@@ -38,7 +38,7 @@
 | Documentação da API   | OpenAPI 3, swagger-jsdoc, swagger-ui-express                |
 | Interface planejada   | React 19, React DOM, React Router 7, Vite 7                 |
 | Desenvolvimento       | concurrently, nodemon                                       |
-| Qualidade e automação | ESLint, Prettier, Husky                                     |
+| Qualidade e automação | Jest, ESLint, Prettier, Husky                               |
 
 ## 🚀 Começando
 
@@ -88,13 +88,14 @@ O banco não depende de scripts de seed. O cadastro de usuários é feito pela A
 
 ### Variáveis de ambiente
 
-| Variável       | Uso                                                | Padrão no exemplo      |
-| -------------- | -------------------------------------------------- | ---------------------- |
-| `NODE_ENV`     | Indica o ambiente da aplicação.                    | `development`          |
-| `DATABASE_URL` | URL do arquivo SQLite usada pelo Prisma.           | `file:./dev.db`        |
-| `API_PORT`     | Porta em que a API escuta.                         | `4444`                 |
-| `API_HOST`     | Endereço de rede em que a API escuta.              | `localhost`            |
-| `JWT_SECRET`   | Chave secreta usada para assinar e validar tokens. | Sem valor; obrigatório |
+| Variável       | Uso                                                | Padrão no exemplo       |
+| -------------- | -------------------------------------------------- | ----------------------- |
+| `NODE_ENV`     | Indica o ambiente da aplicação.                    | `development`           |
+| `DATABASE_URL` | URL do arquivo SQLite usada pelo Prisma.           | `file:./dev.db`         |
+| `API_PORT`     | Porta em que a API escuta.                         | `4444`                  |
+| `API_HOST`     | Endereço de rede em que a API escuta.              | `localhost`             |
+| `CORS_ORIGINS` | Origens CORS permitidas, separadas por vírgula.    | `http://localhost:5173` |
+| `JWT_SECRET`   | Chave secreta usada para assinar e validar tokens. | Sem valor; obrigatório  |
 
 ## ▶️ Como executar
 
@@ -110,13 +111,31 @@ O cliente web e as demais funcionalidades do jogo ainda não fazem parte desta b
 
 ## 📖 API e documentação
 
-A interface Swagger está disponível em `/docs`. Nesta etapa, a API expõe somente os três endpoints de autenticação e usuário:
+A interface Swagger está disponível em `/docs`. A API oferece autenticação, gerenciamento de sets e questões:
 
-| Método | Rota             | Acesso    | Descrição                                           |
-| ------ | ---------------- | --------- | --------------------------------------------------- |
-| `POST` | `/auth/register` | Público   | Cria uma conta com nome de usuário, e-mail e senha. |
-| `POST` | `/auth/login`    | Público   | Autentica por nome de usuário ou e-mail.            |
-| `GET`  | `/auth/me`       | Token JWT | Retorna os dados públicos da conta autenticada.     |
+| Método   | Rota                        | Acesso                  | Descrição                                               |
+| -------- | --------------------------- | ----------------------- | ------------------------------------------------------- |
+| `POST`   | `/auth/register`            | Público                 | Cria uma conta com nome de usuário, e-mail e senha.     |
+| `POST`   | `/auth/login`               | Público                 | Autentica por nome de usuário ou e-mail.                |
+| `GET`    | `/auth/me`                  | Token JWT               | Retorna os dados públicos da conta autenticada.         |
+| `POST`   | `/sets`                     | Token JWT               | Cria um set vazio.                                      |
+| `POST`   | `/sets/import`              | Token JWT               | Importa set e questões em uma operação.                 |
+| `GET`    | `/sets`                     | Público                 | Lista somente sets públicos; aceita `?search=`.         |
+| `GET`    | `/sets/me`                  | Token JWT               | Lista os sets do proprietário; aceita `?search=`.       |
+| `GET`    | `/sets/:code`               | Público ou proprietário | Consulta set público/oculto ou privado do proprietário. |
+| `PUT`    | `/sets/:code`               | Proprietário            | Atualiza nome e visibilidade.                           |
+| `DELETE` | `/sets/:code`               | Proprietário            | Exclui o set e suas questões em cascata.                |
+| `GET`    | `/sets/:code/export`        | Público ou proprietário | Exporta set como JSON; privado exige o proprietário.    |
+| `GET`    | `/sets/:code/questions`     | Público ou proprietário | Lista questões de um set acessível.                     |
+| `POST`   | `/sets/:code/questions`     | Proprietário            | Adiciona questão ao set.                                |
+| `PUT`    | `/sets/:code/questions/:id` | Proprietário            | Atualiza questão do set.                                |
+| `DELETE` | `/sets/:code/questions/:id` | Proprietário            | Remove questão do set.                                  |
+
+Sets aceitam visibilidade `public`, `private` ou `hidden`. Os privados não são revelados a outros usuários; os ocultos não aparecem nas listagens públicas, mas podem ser consultados por código. Criação, edição e exclusão exigem autenticação e propriedade verificada no service.
+
+Os payloads de set usam `name` (1 a 80 caracteres) e `visibility`. Cada questão usa `statement` (1 a 2000 caracteres), `answer_options` (2 a 6 opções, até 500 caracteres cada) e `correct_answer_index` (índice inteiro começando em zero e dentro das opções). Uma importação aceita de 1 a 100 questões. Schemas rejeitam propriedades extras.
+
+Erros usam `{ "success": false, "errors": { "global": ["..."] } }`, com campos individuais para erros de validação. Os status usados incluem `400` (entrada inválida), `401` (não autenticado), `403` (sem propriedade), `404` (inexistente ou privado sem acesso), `409` (conflito) e `500` (erro interno sem stack trace). Configure `CORS_ORIGINS` com origens separadas por vírgula; sem a variável, nenhuma origem cross-origin é liberada.
 
 Exemplo de cadastro:
 
@@ -173,8 +192,9 @@ Scripts disponíveis:
 | `npm run format`       | Formata os arquivos com Prettier.                   |
 | `npm run format:check` | Verifica se os arquivos estão formatados.           |
 | `npm run build`        | Compila a API com TypeScript.                       |
+| `npm test`             | Compila e executa os testes Jest em ESM.            |
 
-O hook de pre-commit usa Husky e lint-staged para aplicar ESLint e Prettier aos arquivos TypeScript preparados para commit. Mantenha as configurações existentes e consulte `RULES.md` antes de alterar convenções ou ferramentas.
+Os testes ficam ao lado dos módulos testados e usam Jest com TypeScript/ESM e `jest-mock-extended` para mocks profundos do Prisma. O hook de pre-commit usa Husky e lint-staged para aplicar ESLint e Prettier aos arquivos TypeScript preparados para commit. Mantenha as configurações existentes e consulte `RULES.md` antes de alterar convenções ou ferramentas.
 
 ## 🤖 Instruções para agentes
 

@@ -15,10 +15,12 @@ function isUniqueConstraintError(error: unknown): boolean {
 }
 
 export default class UserService {
-    static async register(data: RegisterInput) {
+    constructor(private readonly userRepository: UserRepository = new UserRepository()) {}
+
+    async register(data: RegisterInput) {
         const username = data.username.trim();
         const email = data.email.trim().toLowerCase();
-        const existingUser = await UserRepository.findByUsernameOrEmail(username, email);
+        const existingUser = await this.userRepository.findByUsernameOrEmail(username, email);
 
         if (existingUser) {
             throw new ApiError('Username or email is already in use.', 409);
@@ -28,7 +30,7 @@ export default class UserService {
         const userData: NewUser = { username, email, passwordHash };
 
         try {
-            return await UserRepository.create(userData);
+            return await this.userRepository.create(userData);
         } catch (error) {
             if (isUniqueConstraintError(error)) {
                 throw new ApiError('Username or email is already in use.', 409);
@@ -37,9 +39,9 @@ export default class UserService {
         }
     }
 
-    static async login(data: LoginInput) {
+    async login(data: LoginInput) {
         const identifier = 'username' in data ? data.username : data.email;
-        const user = await UserRepository.findByUsernameOrEmail(
+        const user = await this.userRepository.findByUsernameOrEmail(
             identifier,
             identifier.toLowerCase()
         );
@@ -58,8 +60,8 @@ export default class UserService {
         };
     }
 
-    static async getCurrentUser(id: string) {
-        const user = await UserRepository.findById(id);
+    async getCurrentUser(id: string) {
+        const user = await this.userRepository.findById(id);
         if (!user) throw new ApiError('User not found.', 404);
         return user;
     }

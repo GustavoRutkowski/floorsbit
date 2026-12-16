@@ -2,7 +2,8 @@ import { Router } from 'express';
 import UserController from '../controllers/users.controller.js';
 import isLogged from '../middlewares/isLogged.js';
 
-const authRouter = Router();
+const usersRouter = Router();
+const controller = new UserController();
 
 /**
  * @swagger
@@ -36,7 +37,7 @@ const authRouter = Router();
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-authRouter.post('/register', UserController.register);
+usersRouter.post('/register', controller.register.bind(controller));
 
 /**
  * @swagger
@@ -70,7 +71,7 @@ authRouter.post('/register', UserController.register);
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-authRouter.post('/login', UserController.login);
+usersRouter.post('/login', controller.login.bind(controller));
 
 /**
  * @swagger
@@ -94,6 +95,6 @@ authRouter.post('/login', UserController.login);
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-authRouter.get('/me', isLogged, UserController.getCurrentUser);
+usersRouter.get('/me', isLogged, controller.getCurrentUser.bind(controller));
 
-export default authRouter;
+export default usersRouter;
