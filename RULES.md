@@ -146,3 +146,8 @@ Uma mudança estrutural deve ser solicitada pela tarefa ou ser indispensável pa
 O resultado deve ter um diff focado no problema solicitado.
 
 Remova alterações incidentais e não relacionadas antes de considerar a tarefa concluída.
+
+## 18. Organização e linguagem dos testes
+
+- Todo arquivo de teste deve acompanhar um arquivo existente que esteja sendo testado, no mesmo diretório e com o mesmo nome-base. Por exemplo, `players.service.test.ts` deve ficar ao lado de `players.service.ts`; testes da aplicação seguem a mesma regra, como `app.test.ts` ao lado de `app.ts`.
+- Todos os testes automatizados devem ser escritos em TypeScript e usar a extensão `.test.ts`. Não crie testes automatizados em JavaScript.

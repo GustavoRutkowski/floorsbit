@@ -104,9 +104,17 @@ Implementar inicialmente as seguintes rotas:
 
 ---
 
-## [ ] 3. Implementar o servidor WebSocket
+## [x] 3. Implementar o servidor WebSocket
 
-Implementar conexões, autenticação das conexões, canais/eventos, gerenciamento de rooms, presença de jogadores, ciclo de vida das partidas e sincronização em tempo real. Definir a arquitetura e os canais quando esta etapa estiver próxima.
+Implementar conexões, autenticação das conexões, canais/eventos, gerenciamento de rooms, presença de jogadores, ciclo de vida das partidas e sincronização em tempo real.
+
+- [x] Validar sessão e perfil pela API, sem confiar em identidade enviada pelo cliente.
+- [x] Manter salas, presença e snapshots de partida em memória, sem acesso direto ao Prisma.
+- [x] Implementar criação, listagem, configuração, entrada, saída, exclusão, kick e ban de salas.
+- [x] Implementar início/fim de partidas, envio de questões, respostas, movimento, progressão e classificação.
+- [x] Adicionar compilação isolada para `ws/dist`, ignorada pelo Git.
+- [x] Documentar ambiente, protocolo, eventos, payloads e limites.
+- [x] Adicionar testes de regras de sala, senha, propriedade e progressão.
 
 **Decisão de fronteira para orientar esta etapa:** a API é a dona dos dados persistentes de usuários, sets e questões. O WS não deve importar Prisma nem repositories internos da API. Ao iniciar uma partida, deve solicitar à API os dados necessários e manter um snapshot/cache imutável do set durante aquela partida. Se API e WS estiverem no mesmo processo, essa fronteira pode ser uma chamada de serviço; se forem processos separados, utilizar uma interface interna autenticada. Não criar uma rota pública para esse uso interno sem necessidade.
 

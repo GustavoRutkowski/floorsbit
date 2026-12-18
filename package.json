@@ -10,6 +10,9 @@
     "type": "module",
     "scripts": {
         "build": "tsc -p api/tsconfig.json",
+        "ws:build": "tsc -p ws/tsconfig.json",
+        "ws:start": "npm run ws:build && node ws/dist/app.js",
+        "ws:test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ws/jest.config.js --runInBand",
         "api:dev": "npm run build && concurrently \"tsc -p api/tsconfig.json --watch\" \"nodemon ./api/dist/app.js\"",
         "test": "npm run build && node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config api/jest.config.js --runInBand",
         "lint": "npx eslint .",
