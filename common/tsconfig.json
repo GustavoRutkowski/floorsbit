@@ -6,7 +6,7 @@
         "moduleResolution": "NodeNext",
         "strict": true,
         "paths": {
-            "@common/*": ["common/*"]
+            "@common/*": ["./common/*"]
         },
         "rootDir": ".",
         "noEmit": true
